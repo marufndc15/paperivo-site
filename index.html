@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn" data-language="bn" data-palette="copper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperivo</title>
+<meta name="description" content="লিংক দিন, ছবি বা লেখা PDF হয়ে যাক। তারপর পড়ুন, দাগান, নোট লিখুন। An Android app that turns links into PDFs you can read and mark.">
+<meta property="og:title" content="Paperivo">
+<meta property="og:description" content="লিংক দিন, PDF নিন">
+<meta property="og:image" content="https://marufndc15.github.io/paperivo-site/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="tools">
+    <button class="palette round" aria-label="রং বদলান"><i></i></button>
+    <button class="language" role="switch" aria-checked="false" aria-label="ভাষা: বাংলা"><span>অ</span><span>A</span></button>
+  </div>
+  <div class="welcome">
+    <div class="intro">
+      <h1><img src="icon.png" alt="">Paperivo</h1>
+      <p class="tagline" lang="bn">লিংক দিন, PDF নিন। তারপর পড়ুন, দাগান আর নোট লিখুন, সব এক Android অ্যাপে।</p>
+      <p class="tagline" lang="en">Give it a link, get a PDF. Then read it, mark it and write notes, all in one Android app.</p>
+      <a class="get" href="https://github.com/marufndc15/paperivo-site/releases/latest/download/paperivo.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arrow" d="M12 3v11m-5-5 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span lang="bn">অ্যাপ নামান</span><span lang="en">Get the app</span>
+      </a>
+      <p id="release"><span lang="bn">Android 10 বা নতুন</span><span lang="en">Android 10 or newer</span></p>
+      <div class="scan">
+        <img src="qr.svg" alt="QR">
+        <p lang="bn">পিসিতে আছেন? ফোনের ক্যামেরা দিয়ে স্ক্যান করলে পেজটা ফোনে খুলবে।</p>
+        <p lang="en">On a PC? Scan this with your phone's camera to open the page there.</p>
+      </div>
+    </div>
+    <svg id="maker" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd3a1" stop-opacity=".36"/><stop offset="1" stop-color="#ffd3a1" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb321"/></linearGradient>
+        <linearGradient id="white" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fbe6d9"/></linearGradient>
+      </defs>
+      <circle cx="50" cy="58" r="48" fill="url(#glow)"/>
+      <g id="sheet">
+        <path d="M37 54.6H57.5L66 63V92a3 3 0 0 1-3 3H37a3 3 0 0 1-3-3V57.6a3 3 0 0 1 3-3z" fill="#000" opacity=".16"/>
+        <path d="M37 53H57.5L66 61.5V90a3 3 0 0 1-3 3H37a3 3 0 0 1-3-3V56a3 3 0 0 1 3-3z" fill="url(#white)"/>
+        <path d="M57.5 53 66 61.5H60a2.5 2.5 0 0 1-2.5-2.5z" fill="url(#gold)"/>
+        <text class="main" x="46" y="61.8" font-size="4.8" font-weight="700">PDF</text>
+        <g id="lines" stroke-width="2.4" stroke-linecap="round"></g>
+        <g id="count"><circle cx="66" cy="90" r="7" fill="url(#gold)"/><text x="66" y="92.8" font-size="8" font-weight="700" fill="#4a2f00" text-anchor="middle"></text><path d="m62.8 90.2 2.3 2.3 4.2-4.8" fill="none" stroke="#4a2f00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="clip" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M47,41V59.5a4,4 0 0 1 -8,0V38a7.5,7.5 0 0 1 15,0V62a11,11 0 0 1 -22,0V44" stroke="#3a1204" stroke-opacity=".2" stroke-width="5" transform="translate(1 2)"/><path d="M47,41V59.5a4,4 0 0 1 -8,0V38a7.5,7.5 0 0 1 15,0V62a11,11 0 0 1 -22,0V44" stroke="#102f48" stroke-width="4.4"/></g>
+      </g>
+      <g id="photos"></g>
+      <g id="link">
+        <rect x="16" y="5" width="68" height="13" rx="6.5" fill="#fff"/>
+        <path d="m24.6 12.6 2.3-2.3m-1.4-1.1 1-1a2 2 0 0 1 2.9 2.9l-1 1m-1.2 1.3-1 1a2 2 0 0 1-2.9-2.9l1-1" fill="none" stroke="var(--main)" stroke-width="1.1" stroke-linecap="round"/>
+        <text x="33" y="13.1" font-size="4.2" fill="#33251f"></text>
+        <circle cx="77" cy="11.5" r="4.6" fill="url(#gold)"/>
+        <path d="M77 9.2v4.4m-1.9-1.8 1.9 1.9 1.9-1.9" fill="none" stroke="#4a2f00" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g id="sparks" fill="#ffd45e"></g>
+    </svg>
+  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <section>
+    <h2><span lang="bn">যা যা করা যায়</span><span lang="en">What it does</span></h2>
+    <ul class="folders">
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">পোস্টের ছবি থেকে PDF</span><span lang="en">Photos of a post to PDF</span></h3>
+        <p lang="bn">পাবলিক পোস্ট বা পেজের লিংক দিন। সব ছবি এসে একটা PDF হয়ে যাবে। মান বেছে নিন Low, Medium বা High।</p>
+        <p lang="en">Give the link of a public post or page. All its photos become one PDF, in Low, Medium or High quality.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">লিংক থেকেই PDF সেভ</span><span lang="en">Save a PDF from its link</span></h3>
+        <p lang="bn">PDF-এর লিংক একই ঘরে দিন। ফাইলটা নেমে আপনার লাইব্রেরিতে থাকবে।</p>
+        <p lang="en">Put the link of a PDF in the same box. The file lands in your library.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">ওয়েবের লেখা পরে পড়ুন</span><span lang="en">Read web articles later</span></h3>
+        <p lang="bn">লেখাটা পরিষ্কার হয়ে সেভ থাকে। পরে ইন্টারনেট ছাড়াই পড়ুন, নিজের পছন্দের মাপ আর রঙে।</p>
+        <p lang="en">Articles are saved clean. Read them offline, in the text size and colours you like.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">দাগান আর নোট লিখুন</span><span lang="en">Mark it, write on it</span></h3>
+        <p lang="bn">কলম, হাইলাইটার আর নোট নিয়ে PDF-এর ওপরেই কাজ করুন, খাতার মতো।</p>
+        <p lang="en">Pen, highlighter and notes, right on the PDF, as in a notebook.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">সব গোছানো থাকে</span><span lang="en">Everything in its place</span></h3>
+        <p lang="bn">ফোল্ডার, ট্যাগ আর প্রিয় তালিকা আছে। নাম দিয়ে খুঁজুন, শেষ যেটা পড়ছিলেন সেটা সবার আগে।</p>
+        <p lang="en">Folders, tags and favourites. Search by name, with your last read right on top.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">নিজের Google Drive-এ সেভ</span><span lang="en">Saved in your own Drive</span></h3>
+        <p lang="bn">চাইলে Google দিয়ে sign-in করুন। PDF, লেখা আর দাগ আপনার Drive-এ থাকবে, ফোন বদলালেও ফিরে পাবেন।</p>
+        <p lang="en">Sign in with Google if you like. PDFs, articles and marks go to your Drive and come back on a new phone.</p>
+      </div></li>
+    </ul>
+  </section>
+
+  <section class="try">
+    <div>
+      <h2><span lang="bn">এখানেই দাগিয়ে দেখুন</span><span lang="en">Try it right here</span></h2>
+      <p lang="bn">একটা টুল নিন, তারপর পাতার ওপর আঙুল বা মাউস টানুন। অ্যাপেও পড়তে পড়তে এভাবেই দাগাবেন।</p>
+      <p lang="en">Pick a tool, then drag your finger or mouse over the page. It works like this in the app too.</p>
+      <div class="tool-list">
+        <button data-tool="marker" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 6-7 5 4-6 7zM9 11l-2 5 2 1 5-2M4 21h9"/></svg><span lang="bn">হাইলাইটার</span><span lang="en">Highlighter</span></button>
+        <button data-tool="pen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span lang="bn">কলম</span><span lang="en">Pen</span></button>
+        <button data-tool="note" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-6 6H5zM13 20v-6h6"/></svg><span lang="bn">নোট</span><span lang="en">Note</span></button>
+        <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span lang="bn">ফেরান</span><span lang="en">Undo</span></button>
+      </div>
+      <div class="choices">
+        <button data-color="#ffd23f" aria-pressed="true" aria-label="হলুদ, yellow"><i style="--ink:#ffd23f"></i></button>
+        <button data-color="#7fe3a5" aria-pressed="false" aria-label="সবুজ, green"><i style="--ink:#7fe3a5"></i></button>
+        <button data-color="#ff9fc0" aria-pressed="false" aria-label="গোলাপি, pink"><i style="--ink:#ff9fc0"></i></button>
+        <button data-color="#7db8ff" aria-pressed="false" aria-label="নীল, blue"><i style="--ink:#7db8ff"></i></button>
+        <hr>
+        <button data-theme="white" aria-pressed="true" aria-label="সাদা পাতা, white page"><i style="--ink:#fff"></i></button>
+        <button data-theme="sepia" aria-pressed="false" aria-label="সেপিয়া পাতা, sepia page"><i style="--ink:#f3e6c4"></i></button>
+        <button data-theme="dark" aria-pressed="false" aria-label="কালো পাতা, dark page"><i style="--ink:#15191e"></i></button>
+      </div>
+    </div>
+    <div class="paper" data-theme="white">
+      <div lang="bn">
+        <h3>কাগজ এল কোথা থেকে</h3>
+        <p>প্রায় দুই হাজার বছর আগে চীনে গাছের ছাল, পুরোনো কাপড় আর মাছ ধরার জাল পিটিয়ে কাগজ বানানো শুরু হয়।</p>
+        <p>তার আগে মানুষ লিখত বাঁশের ফালি, রেশম আর তালপাতায়। কাগজ সস্তা আর হালকা হওয়ায় বই পৌঁছে গেল সবার হাতে।</p>
+      </div>
+      <div lang="en">
+        <h3>Where paper came from</h3>
+        <p>About two thousand years ago, people in China began to make paper by beating tree bark, old cloth and fishing nets into pulp.</p>
+        <p>Before that, people wrote on bamboo strips, silk and palm leaves. Paper was cheap and light, so books could reach everyone.</p>
+      </div>
+      <svg class="marks" aria-hidden="true"></svg>
+      <svg class="inks" aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <section>
+    <h2><span lang="bn">যেভাবে বসাবেন</span><span lang="en">How to install</span></h2>
+    <ol class="steps">
+      <li><span lang="bn">Android ফোন বা ট্যাবে উপরের “অ্যাপ নামান” বোতামটি চাপুন।</span><span lang="en">Tap “Get the app” above on your Android phone or tablet.</span></li>
+      <li><span lang="bn">নামানো ফাইলটি খুলুন। ফোন “অজানা উৎস” থেকে বসানোর অনুমতি চাইলে এই ব্রাউজারকে অনুমতি দিন।</span><span lang="en">Open the downloaded file. If the phone asks, allow your browser to install apps.</span></li>
+      <li><span lang="bn">অ্যাপ খুলে লিংকটা বসান। অন্য অ্যাপ থেকে “Share” চেপে Paperivo বেছে নিলেও হবে।</span><span lang="en">Open the app and paste a link. Or tap “Share” in another app and choose Paperivo.</span></li>
+    </ol>
+  </section>
+
+  <section class="drive">
+    <h2><span lang="bn">আপনার ফাইল আপনার কাছে</span><span lang="en">Your files stay yours</span></h2>
+    <p lang="bn">PDF, লেখা আর নোট আপনার ফোনে সেভ থাকে, তাই ইন্টারনেট ছাড়াও পড়া যায়। Google দিয়ে sign-in করলে একটা কপি আপনার নিজের Google Drive-এও যায়, আমাদের কাছে নয়। Sign-in ছাড়াও অ্যাপ চলে, আর কোনো বিজ্ঞাপন নেই। অন্যের ছবি বা লেখা সেভ করলে তা নিজের পড়ার জন্যই রাখুন, অনুমতি ছাড়া ছড়াবেন না।</p>
+    <p lang="en">PDFs, articles and notes are saved on your phone, so you can read them offline. If you sign in with Google, a copy also goes to your own Google Drive, not to us. The app works without signing in too, and has no ads. If you save other people's photos or writing, keep them for your own reading and do not share them without permission.</p>
+  </section>
+</main>
+<footer>
+  <span>Paperivo</span>
+  <a href="privacy.html"><span lang="bn">গোপনীয়তা নীতি</span><span lang="en">Privacy policy</span></a>
+</footer>
+<script src="dots.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
